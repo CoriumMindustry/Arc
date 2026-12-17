@@ -817,6 +817,18 @@ public class Seq<T> implements Iterable<T>, Eachable<T>{
         return this;
     }
 
+    /** Creates a new, <b>empty</b> backing array with the specified size. */
+    public Seq<T> realloc(int capacity){
+        items = (T[]) (items.getClass() == Object[].class ? new Object[capacity] : java.lang.reflect.Array.newInstance(items.getClass().componentType(), capacity));
+        size = 0;
+        return this;
+    }
+
+    /** Creates a new, <b>empty</b> backing array with a capacity of 16. */
+    public Seq<T> realloc(){
+        return realloc(16);
+    }
+
     /**
      * Reduces the size of the backing array to the size of the actual items. This is useful to release memory when many items
      * have been removed, or if it is known that more items will not be added.

@@ -149,6 +149,16 @@ public class Bits{
         }
     }
 
+    /** Sets the length of the backing array to a single long. */
+    public void realloc(){
+        bits = new long[]{0};
+    }
+
+    /** Sets the amount of bits in the backing array to the specified value. */
+    public void realloc(int nbits){
+        bits = new long[(nbits >>> 6) + 1];
+    }
+
     /** @return the number of bits currently stored, <b>not</b> the highset set bit! */
     public int numBits(){
         return bits.length << 6;
